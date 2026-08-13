@@ -44,10 +44,13 @@ changer son format**, contrairement au Convertisseur. Limité aux images et vid�
 de notion de "compression sans changer de format" pour les données, et l'audio n'est pas
 encore couvert. Trois niveaux : Léger, Moyen, Fort.
 
-- **Images** (PNG, JPG, WebP, GIF, BMP, HEIC) — réencodage via Canvas :
+- **Images** (PNG, JPG, WebP, HEIC) — réencodage via Canvas. GIF et BMP ne sont pas
+  compressibles : `canvas.toBlob()` ne sait pas les encoder dans Chromium (il retombe
+  silencieusement sur du PNG), donc ils sont exclus du Compresseur (ils restent
+  convertibles en entrée dans le mode Convertisseur) :
   - JPG/WebP ont un curseur de qualité natif → qualité réduite (0.82 / 0.6 / 0.4 selon le
     niveau).
-  - PNG/GIF/BMP n'ont pas de curseur de qualité → redimensionnement à la place (100% /
+  - PNG n'a pas de curseur de qualité → redimensionnement à la place (100% /
     85% / 65% selon le niveau).
 - **Vidéo** (MP4, WebM, MOV, MKV, AVI, FLV, OGV) — ffmpeg.wasm, CRF réduit sur le même
   codec/conteneur d'origine (pas de réencodage vers un autre codec) :
