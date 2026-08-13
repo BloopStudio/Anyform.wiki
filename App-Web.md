@@ -9,21 +9,25 @@ En ligne : **[thedemon78.github.io/Anyform](https://thedemon78.github.io/Anyform
 App statique 100% client-side : aucun serveur, aucun backend, aucune build step. Toutes
 les librairies tierces (ImageTracer.js, SheetJS, heic2any, UTIF.js, ffmpeg.wasm) sont
 vendorisées localement dans `public/vendor/` — aucun appel réseau externe, même pour la
-vidéo/l'audio ou le décodage HEIC.
+vidéo/l'audio ou le décodage HEIC. Le thème (clair/sombre) suit automatiquement les
+préférences de l'appareil (`prefers-color-scheme`, pas de bouton manuel).
 
 ### Interface
 
-1. Choisir le type de fichier via les onglets (Image / Données / Audio / Vidéo)
-2. Choisir le format d'entrée et de sortie
-3. Déposer un fichier (glisser-déposer ou clic)
-4. Cliquer sur "Convertir"
+1. Choisir le mode en haut : **Convertisseur** ou **Compresseur** (voir [[#compresseur]])
+2. Choisir le type de fichier via les onglets (Image / Données / Audio / Vidéo — seuls
+   Image et Vidéo restent visibles en mode Compresseur)
+3. En mode Convertisseur, choisir le format d'entrée et de sortie
+4. Déposer un fichier (glisser-déposer ou clic)
+5. Cliquer sur "Convertir" (ou "Compresser")
 
-Pendant la conversion : le bouton affiche un spinner, une barre de progression suit
+Pendant le traitement : le bouton affiche un spinner, une barre de progression suit
 l'avancement réel pour l'audio/vidéo (événement `progress` de ffmpeg.wasm). Le résultat
 s'affiche dans une carte dédiée (nom, taille, bouton télécharger, bouton nouveau fichier),
-en plus du téléchargement automatique.
+en plus du téléchargement automatique. En mode Compresseur, la taille affiche
+avant → après et le pourcentage gagné.
 
-### Formats
+### Formats (mode Convertisseur)
 
 - **Images** : SVG, PNG, JPG, WebP, GIF, BMP, HEIC en entrée ⇄ PNG/JPG/WebP/AVIF/ICO/TIFF/SVG
   en sortie. Vectorisation raster → SVG via ImageTracer.js. Décodage HEIC via
@@ -32,6 +36,28 @@ en plus du téléchargement automatique.
 - **Vidéo** : MP4, WebM, MOV, MKV, AVI, FLV, OGV en entrée ⇄ les mêmes + GIF animé en
   sortie — moteur ffmpeg.wasm (partagé avec l'audio, chargé une seule fois par session).
 - **Données** : CSV ⇄ JSON ⇄ XLSX via SheetJS (build patché, sans vulnérabilité connue).
+
+## Compresseur
+
+Mode séparé (onglet en haut de l'interface) : réduit la taille d'un fichier **sans
+changer son format**, contrairement au Convertisseur. Limité aux images et vidéos — pas
+de notion de "compression sans changer de format" pour les données, et l'audio n'est pas
+encore couvert. Trois niveaux : Léger, Moyen, Fort.
+
+- **Images** (PNG, JPG, WebP, GIF, BMP, HEIC) — réencodage via Canvas :
+  - JPG/WebP ont un curseur de qualité natif → qualité réduite (0.82 / 0.6 / 0.4 selon le
+    niveau).
+  - PNG/GIF/BMP n'ont pas de curseur de qualité → redimensionnement à la place (100% /
+    85% / 65% selon le niveau).
+- **Vidéo** (MP4, WebM, MOV, MKV, AVI, FLV, OGV) — ffmpeg.wasm, CRF réduit sur le même
+  codec/conteneur d'origine (pas de réencodage vers un autre codec) :
+  - H.264 (mp4/mov/mkv/avi/flv) : CRF 26 / 30 / 35
+  - VP9 (webm) : CRF 26 / 30 / 35 avec `-b:v 0` (mode qualité constante)
+  - Theora (ogv) : `-qscale:v` 6 / 10 / 18
+  - L'audio n'est pas retouché (`-c:a copy`) — la vidéo domine presque toujours la taille
+    du fichier.
+
+Code : `public/compress.js`.
 
 ## Déploiement
 
@@ -59,8 +85,9 @@ npx serve public
 
 ## Structure du code
 
-- `public/app.js` — interface (onglets, formats, glisser-déposer, progression, résultat)
+- `public/app.js` — interface (mode, onglets, formats, glisser-déposer, progression, résultat)
 - `public/convert.js` — conversion d'images (Canvas API + ImageTracer.js + heic2any + UTIF.js)
+- `public/compress.js` — compression d'images/vidéos (même format en sortie)
 - `public/data.js` — conversion de données (CSV/JSON/XLSX)
 - `public/ffmpeg-engine.js` — chargement partagé du moteur ffmpeg.wasm
 - `public/audio.js` / `public/video.js` — conversion audio/vidéo
