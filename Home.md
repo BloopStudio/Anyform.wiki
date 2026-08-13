@@ -25,9 +25,10 @@ sélectionnables via un onglet en haut de l'interface :
 
 - **Convertisseur** — change le format d'un fichier (voir le tableau ci-dessous).
 - **Compresseur** — réduit la taille d'un fichier **sans changer son format**. Limité aux
-  images et vidéos (les deux cas où "réduire la taille en gardant le même format" a du
-  sens), avec un niveau Léger / Moyen / Fort. Détails techniques : [[App Web#compresseur]].
-  Disponible aussi en CLI (`-c/--compress -l/--level`, voir [[CLI]]).
+  images, à l'audio et aux vidéos (les cas où "réduire la taille en gardant le même
+  format" a du sens), avec un niveau Léger / Moyen / Fort. Détails techniques :
+  [[App Web#compresseur]]. Disponible aussi en CLI (`-c/--compress -l/--level`, voir
+  [[CLI]]).
 
 ## Formats supportés (Convertisseur)
 
@@ -37,9 +38,19 @@ sélectionnables via un onglet en haut de l'interface :
 | Audio | WAV, MP3, OGG, M4A, FLAC, AAC, WMA, Opus | idem |
 | Vidéo | MP4, WebM, MOV, MKV, AVI, FLV, OGV | idem + GIF animé |
 | Données | CSV, JSON, XLSX | idem |
+| Sous-titres | SRT, VTT, ASS | idem |
 
 Les détails d'implémentation (quelle librairie fait quoi) sont documentés dans la page de
 chaque branche.
+
+## Historique local et notifications
+
+Le web, l'app de bureau et l'extension gardent en mémoire (localement, jamais envoyé nulle
+part) les 5 derniers fichiers convertis/compressés, re-téléchargeables sans refaire
+l'opération. Web et app de bureau ajoutent une notification native quand une conversion
+audio/vidéo (souvent longue) se termine pendant que la fenêtre est en arrière-plan —
+absente de l'extension, dont le popup se ferme avant que la condition puisse se produire
+(voir [[Extension Navigateur]]).
 
 ## Téléchargements
 
