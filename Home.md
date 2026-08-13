@@ -1,1 +1,51 @@
-Welcome to the Anyform wiki!
+# Anyform
+
+Convertisseur de formats de fichiers (images, données, audio, vidéo), **100% côté
+client** — aucun fichier n'est jamais envoyé à un serveur. Développé par **BloopStudio**.
+
+**[Essayer en ligne →](https://thedemon78.github.io/Anyform/)** — aucune installation.
+
+## Quatre façons d'utiliser Anyform
+
+| | Branche | Documentation |
+| --- | --- | --- |
+| 🌐 App web | [`web-converter`](https://github.com/TheDEMON78/Anyform/tree/web-converter) | [[App Web]] |
+| ⌨️ Ligne de commande | [`cli-converter`](https://github.com/TheDEMON78/Anyform/tree/cli-converter) | [[CLI]] |
+| 🧩 Extension navigateur | [`browser-extension`](https://github.com/TheDEMON78/Anyform/tree/browser-extension) | [[Extension Navigateur]] |
+| 🖥️ App de bureau | [`desktop-app`](https://github.com/TheDEMON78/Anyform/tree/desktop-app) | [[App de Bureau]] |
+
+La branche `main` ne contient pas de code : elle sert uniquement de page d'accueil au
+dépôt. Chaque branche ci-dessus est indépendante et se déploie/publie automatiquement à
+chaque push (voir [[Architecture et CI-CD]]).
+
+## Formats supportés
+
+| Catégorie | Entrée | Sortie |
+| --- | --- | --- |
+| Images | SVG, PNG, JPG, WebP, GIF, BMP, HEIC/HEIF | PNG, JPG, WebP, AVIF, ICO, TIFF, SVG (vectorisation) |
+| Audio | WAV, MP3, OGG, M4A, FLAC, AAC, WMA, Opus | idem |
+| Vidéo | MP4, WebM, MOV, MKV, AVI, FLV, OGV | idem + GIF animé |
+| Données | CSV, JSON, XLSX | idem |
+
+Les détails d'implémentation (quelle librairie fait quoi) sont documentés dans la page de
+chaque branche.
+
+## Téléchargements
+
+- App de bureau (.exe / .dmg / .AppImage) : [dernière release](https://github.com/TheDEMON78/Anyform/releases/latest)
+- Extension navigateur : bientôt sur le Chrome Web Store — en attendant, [[installation en mode développeur|Extension Navigateur#installation-développeur]]
+- CLI : pas publiée sur npm, voir [[CLI#installation]]
+
+## Confidentialité
+
+Aucune collecte de données, traitement 100% local, quelle que soit la façon dont vous
+utilisez Anyform. Détails : [politique de confidentialité](https://thedemon78.github.io/Anyform/privacy.html).
+
+## Autres pages du wiki
+
+- [[App Web]] — interface, formats, pipeline de déploiement GitHub Pages
+- [[CLI]] — installation, commandes, options
+- [[Extension Navigateur]] — fonctionnalités, permissions, installation
+- [[App de Bureau]] — build, installateurs personnalisés, releases
+- [[Architecture et CI-CD]] — modèle de branches, versioning automatique, pipelines CI
+- [[FAQ]] — questions fréquentes
