@@ -29,12 +29,13 @@ anyform musique.wav -t mp3
 anyform clip.mov -t mp4
 anyform photo.jpg -c -l strong
 anyform clip.mp4 --compress --level light -o ./out
+anyform sous-titres.srt -t vtt
 ```
 
 Sans `npm link`, remplacer `anyform` par `node bin/anyform.js`.
 
-Le type de fichier (image / données / audio / vidéo) est détecté automatiquement à
-partir de l'extension.
+Le type de fichier (image / données / audio / vidéo / sous-titres) est détecté
+automatiquement à partir de l'extension.
 
 ### Options
 
@@ -60,8 +61,16 @@ est écrit avec le suffixe `-compresse`.
   sait pas encoder GIF dans Chromium), `sharp` sait ré-encoder du GIF côté CLI — mais ne
   sait pas encoder de BMP, qui est donc exclu du Compresseur ici aussi. HEIC/HEIF est
   décodé puis compressé en PNG.
+- **Audio** — WAV, MP3, OGG, FLAC, AAC, M4A, WMA, Opus via `ffmpeg-static` : bitrate réduit
+  (192/128/96 kbps) pour les formats compressés, `-compression_level` (5/8/12) pour FLAC
+  (sans perte), fréquence d'échantillonnage réduite (44100/32000/22050 Hz) pour WAV (PCM
+  brut, aucune notion de bitrate).
 - **Vidéo** — MP4, WebM, MOV, MKV, AVI, FLV, OGV via `ffmpeg-static`, CRF/qscale réduit sur
   le même codec/conteneur d'origine, audio non retouché (`-c:a copy`).
+
+Pas d'historique local ni de notifications côté CLI (contrairement au web/à l'app de
+bureau/à l'extension) : un outil en ligne de commande n'a pas d'état persistant entre deux
+invocations, et n'a pas de fenêtre à mettre en arrière-plan.
 
 ## Formats supportés
 
@@ -70,6 +79,8 @@ est écrit avec le suffixe `-compresse`.
 - **Données** : CSV ⇄ JSON ⇄ XLSX.
 - **Audio** : WAV, MP3, OGG, FLAC, AAC, M4A, WMA, Opus.
 - **Vidéo** : MP4, WebM, MOV, AVI, MKV, FLV, OGV.
+- **Sous-titres** : SRT ⇄ VTT ⇄ ASS, en pur JavaScript (aucune dépendance). Le style ASS
+  (police, couleur, position) n'est pas préservé — non représentable en SRT/VTT.
 
 Le support HEIC/HEIF a été ajouté après coup pour rattraper le web et l'app de bureau
 (qui l'avaient depuis le début via `heic2any`) — `heic-convert` utilise la même approche
@@ -79,9 +90,10 @@ compilation native à l'installation.
 ## Structure du code
 
 - `bin/anyform.js` — interface en ligne de commande (détection de type, routage)
-- `lib/convert.js` — conversion d'images (sharp + potrace + heic-convert)
+- `lib/convert.js` — conversion et compression d'images (sharp + potrace + heic-convert)
 - `lib/data.js` — conversion de données (SheetJS)
-- `lib/media.js` — conversion audio/vidéo (ffmpeg-static)
+- `lib/media.js` — conversion et compression audio/vidéo (ffmpeg-static)
+- `lib/subtitles.js` — conversion de sous-titres SRT/VTT/ASS (texte pur)
 
 ## Versioning
 
