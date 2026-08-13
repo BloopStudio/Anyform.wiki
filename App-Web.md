@@ -14,8 +14,8 @@ préférences de l'appareil (`prefers-color-scheme`, pas de bouton manuel).
 
 ### Interface
 
-1. Choisir le mode en haut : **Convertisseur**, **Compresseur** (voir [[#compresseur]]),
-   **Inspecteur** (voir [[#inspecteur]]) ou **Comparateur** (voir [[#comparateur]])
+1. Choisir le mode en haut : **Convertisseur**, **Compresseur** (voir [Compresseur](#compresseur)),
+   **Inspecteur** (voir [Inspecteur](#inspecteur)) ou **Comparateur** (voir [Comparateur](#comparateur))
 2. Convertisseur/Compresseur : choisir le type de fichier via les onglets (Image / Données
    / Audio / Vidéo / Sous-titres — seuls Image, Audio et Vidéo restent visibles en mode
    Compresseur). Inspecteur/Comparateur n'ont pas cet onglet : la catégorie est déduite du
@@ -30,7 +30,7 @@ l'avancement réel pour l'audio/vidéo (événement `progress` de ffmpeg.wasm). 
 s'affiche dans une carte dédiée (nom, taille, bouton télécharger, bouton nouveau fichier),
 en plus du téléchargement automatique. En mode Compresseur, la taille affiche
 avant → après et le pourcentage gagné. Un encart sous le résultat garde les 5 derniers
-fichiers traités (voir [[#historique-local]]), et si l'onglet est en arrière-plan à la fin
+fichiers traités (voir [Historique local](#historique-local)), et si l'onglet est en arrière-plan à la fin
 d'une conversion audio/vidéo, une notification native prévient.
 
 ### Formats (mode Convertisseur)
