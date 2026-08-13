@@ -25,9 +25,10 @@ plus récentes sont conservées, taguées `vX.Y.Z`.
 
 ### L'app de bureau se met-elle à jour toute seule ?
 
-Pas encore — il faut retélécharger et réinstaller manuellement la [dernière
-release](https://github.com/TheDEMON78/Anyform/releases/latest). Une mise à jour
-automatique (via `electron-updater`) est envisagée mais pas encore implémentée.
+Oui. Au démarrage (uniquement sur un build packagé, jamais via `npm start`), l'app vérifie
+si une nouvelle release GitHub est disponible via `electron-updater`. Si oui, elle la
+télécharge en arrière-plan puis propose de redémarrer pour l'installer — rien
+d'automatique sans confirmation. Voir [App de Bureau](App-de-Bureau#mise-à-jour-automatique).
 
 ### Pourquoi le Compresseur ne propose pas GIF/BMP en image (alors que le Convertisseur oui) ?
 
