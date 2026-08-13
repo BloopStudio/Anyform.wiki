@@ -18,7 +18,17 @@ La branche `main` ne contient pas de code : elle sert uniquement de page d'accue
 dépôt. Chaque branche ci-dessus est indépendante et se déploie/publie automatiquement à
 chaque push (voir [[Architecture et CI-CD]]).
 
-## Formats supportés
+## Deux modes : Convertisseur et Compresseur
+
+L'app web (et l'app de bureau, qui partage le même code) proposent deux modes,
+sélectionnables via un onglet en haut de l'interface :
+
+- **Convertisseur** — change le format d'un fichier (voir le tableau ci-dessous).
+- **Compresseur** — réduit la taille d'un fichier **sans changer son format**. Limité aux
+  images et vidéos (les deux cas où "réduire la taille en gardant le même format" a du
+  sens), avec un niveau Léger / Moyen / Fort. Détails techniques : [[App Web#compresseur]].
+
+## Formats supportés (Convertisseur)
 
 | Catégorie | Entrée | Sortie |
 | --- | --- | --- |
