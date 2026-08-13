@@ -27,6 +27,7 @@ sélectionnables via un onglet en haut de l'interface :
 - **Compresseur** — réduit la taille d'un fichier **sans changer son format**. Limité aux
   images et vidéos (les deux cas où "réduire la taille en gardant le même format" a du
   sens), avec un niveau Léger / Moyen / Fort. Détails techniques : [[App Web#compresseur]].
+  Disponible aussi en CLI (`-c/--compress -l/--level`, voir [[CLI]]).
 
 ## Formats supportés (Convertisseur)
 
