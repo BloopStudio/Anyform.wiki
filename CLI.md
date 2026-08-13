@@ -27,6 +27,8 @@ anyform photo.heic -t png
 anyform data.csv -t xlsx
 anyform musique.wav -t mp3
 anyform clip.mov -t mp4
+anyform photo.jpg -c -l strong
+anyform clip.mp4 --compress --level light -o ./out
 ```
 
 Sans `npm link`, remplacer `anyform` par `node bin/anyform.js`.
@@ -38,10 +40,28 @@ partir de l'extension.
 
 | Option | Description |
 | --- | --- |
-| `-t, --to <format>` | **Obligatoire.** Format de sortie |
+| `-t, --to <format>` | Format de sortie (incompatible avec `-c`) |
+| `-c, --compress` | Compresse sans changer de format, au lieu de convertir (incompatible avec `-t`) |
+| `-l, --level <level>` | Niveau de compression : `light`, `medium` (défaut), `strong` |
 | `-o, --out-dir <dir>` | Dossier de sortie (par défaut : à côté du fichier source) |
-| `-q, --quality <number>` | Qualité pour jpg/webp/avif |
+| `-q, --quality <number>` | Qualité pour jpg/webp/avif (conversion) |
 | `-d, --density <number>` | DPI utilisé pour rasteriser un SVG en entrée |
+
+Il faut préciser exactement l'une des deux options `-t` ou `-c`.
+
+## Compresseur
+
+Comme sur le web et l'app de bureau, `-c/--compress` réduit la taille d'un fichier **sans
+changer son format**, avec trois niveaux (`light`/`medium`/`strong`). Le fichier compressé
+est écrit avec le suffixe `-compresse`.
+
+- **Images** — PNG, JPG, WebP, **GIF** via `sharp` : quality réduite pour JPG/WebP,
+  redimensionnement pour PNG/GIF. Contrairement au web/à l'app de bureau (Canvas, qui ne
+  sait pas encoder GIF dans Chromium), `sharp` sait ré-encoder du GIF côté CLI — mais ne
+  sait pas encoder de BMP, qui est donc exclu du Compresseur ici aussi. HEIC/HEIF est
+  décodé puis compressé en PNG.
+- **Vidéo** — MP4, WebM, MOV, MKV, AVI, FLV, OGV via `ffmpeg-static`, CRF/qscale réduit sur
+  le même codec/conteneur d'origine, audio non retouché (`-c:a copy`).
 
 ## Formats supportés
 
