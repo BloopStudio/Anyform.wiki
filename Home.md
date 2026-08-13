@@ -27,7 +27,7 @@ sélectionnables via un onglet en haut de l'interface :
 - **Compresseur** — réduit la taille d'un fichier **sans changer son format**. Limité aux
   images, à l'audio et aux vidéos (les cas où "réduire la taille en gardant le même
   format" a du sens), avec un niveau Léger / Moyen / Fort. Détails techniques :
-  [[App Web#compresseur]]. Disponible aussi en CLI (`-c/--compress -l/--level`, voir
+  [App Web](App-Web#compresseur). Disponible aussi en CLI (`-c/--compress -l/--level`, voir
   [[CLI]]).
 - **Inspecteur** — lit les propriétés d'un fichier (dimensions, durée, nombre de
   lignes/colonnes, nombre de sous-titres...) sans le modifier ni produire de fichier de
@@ -63,8 +63,8 @@ absente de l'extension, dont le popup se ferme avant que la condition puisse se 
 ## Téléchargements
 
 - App de bureau (.exe / .dmg / .AppImage) : [dernière release](https://github.com/TheDEMON78/Anyform/releases/latest)
-- Extension navigateur : bientôt sur le Chrome Web Store — en attendant, [[installation en mode développeur|Extension Navigateur#installation-développeur]]
-- CLI : pas publiée sur npm, voir [[CLI#installation]]
+- Extension navigateur : bientôt sur le Chrome Web Store — en attendant, [installation en mode développeur](Extension-Navigateur#installation-développeur)
+- CLI : pas publiée sur npm, voir [CLI](CLI#installation)
 
 ## Confidentialité
 
