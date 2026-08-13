@@ -8,10 +8,11 @@ d'images, de données, d'audio et de vidéo, 100% locale.
 
 ## Fonctionnalités
 
-- **Popup** (icône de la barre d'outils) : même interface que l'app web — deux modes
-  (Convertisseur / Compresseur) via un onglet en haut, onglets par type (y compris
-  Sous-titres), formats, glisser-déposer, progression, carte résultat, thème clair/sombre
-  automatique, historique local des 5 derniers fichiers.
+- **Popup** (icône de la barre d'outils) : même interface que l'app web — quatre modes
+  (Convertisseur / Compresseur / Inspecteur / Comparateur) via un onglet en haut, onglets
+  par type (y compris Sous-titres, absents en Inspecteur/Comparateur qui déduisent la
+  catégorie du fichier déposé), formats, glisser-déposer, progression, carte résultat,
+  thème clair/sombre automatique, historique local des 5 derniers fichiers.
 - **Menu contextuel** : clic droit sur une image dans une page → *"Convertir cette image
   avec Anyform"* → l'image s'ouvre dans un nouvel onglet avec le popup pré-rempli, il ne
   reste qu'à choisir le format de sortie.
@@ -27,6 +28,10 @@ réduit, sauf FLAC via `-compression_level` et WAV via la fréquence d'échantil
 vidéos MP4/WebM/MOV/MKV/AVI/FLV/OGV, trois niveaux Léger/Moyen/Fort — voir
 [[App Web#compresseur]] pour le détail technique (identique, juste porté dans
 `extension/compress.js`).
+
+L'Inspecteur et le Comparateur suivent exactement la même logique que sur le web — voir
+[[App Web#inspecteur]] et [[App Web#comparateur]] — portés dans `extension/inspect.js` et
+`extension/compare.js`.
 
 **Pas de notification native** (contrairement au web/à l'app de bureau) : le popup se
 ferme dès qu'on clique ailleurs, donc `document.hidden` ne devient jamais vrai pendant
@@ -78,6 +83,8 @@ de les réintroduire :
   l'app web)
 - `subtitles.js` — conversion de sous-titres SRT/VTT/ASS (texte pur)
 - `history.js` — historique local des 5 derniers fichiers (IndexedDB)
+- `inspect.js` — lecture des propriétés d'un fichier, sans le modifier
+- `compare.js` — diff entre deux fichiers (image, texte ligne à ligne, ou empreinte)
 - `ffmpeg-engine.js` / `audio.js` / `video.js` — conversion audio/vidéo
 - `vendor/` — librairies vendorisées
 
