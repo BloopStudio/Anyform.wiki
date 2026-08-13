@@ -9,21 +9,29 @@ d'images, de données, d'audio et de vidéo, 100% locale.
 ## Fonctionnalités
 
 - **Popup** (icône de la barre d'outils) : même interface que l'app web — deux modes
-  (Convertisseur / Compresseur) via un onglet en haut, onglets par type, formats,
-  glisser-déposer, progression, carte résultat, thème clair/sombre automatique.
+  (Convertisseur / Compresseur) via un onglet en haut, onglets par type (y compris
+  Sous-titres), formats, glisser-déposer, progression, carte résultat, thème clair/sombre
+  automatique, historique local des 5 derniers fichiers.
 - **Menu contextuel** : clic droit sur une image dans une page → *"Convertir cette image
   avec Anyform"* → l'image s'ouvre dans un nouvel onglet avec le popup pré-rempli, il ne
   reste qu'à choisir le format de sortie.
 
 ## Formats supportés
 
-Mêmes formats que l'app web (voir [[Home]]) — images, données, audio, vidéo, via le
-moteur ffmpeg.wasm vendorisé localement dans `extension/vendor/`.
+Mêmes formats que l'app web (voir [[Home]]) — images, données, audio, vidéo et sous-titres,
+via le moteur ffmpeg.wasm vendorisé localement dans `extension/vendor/`.
 
 Le mode Compresseur suit les mêmes limites que sur le web : images PNG/JPG/WebP/HEIC
-(GIF/BMP exclus, Canvas ne sait pas les ré-encoder dans le navigateur) et vidéos
-MP4/WebM/MOV/MKV/AVI/FLV/OGV, trois niveaux Léger/Moyen/Fort — voir [[App Web#compresseur]]
-pour le détail technique (identique, juste porté dans `extension/compress.js`).
+(GIF/BMP exclus, Canvas ne sait pas les ré-encoder dans le navigateur), audio (bitrate
+réduit, sauf FLAC via `-compression_level` et WAV via la fréquence d'échantillonnage) et
+vidéos MP4/WebM/MOV/MKV/AVI/FLV/OGV, trois niveaux Léger/Moyen/Fort — voir
+[[App Web#compresseur]] pour le détail technique (identique, juste porté dans
+`extension/compress.js`).
+
+**Pas de notification native** (contrairement au web/à l'app de bureau) : le popup se
+ferme dès qu'on clique ailleurs, donc `document.hidden` ne devient jamais vrai pendant
+qu'une conversion audio/vidéo tourne encore — la condition qui déclenche la notification
+ne peut jamais se produire ici.
 
 ## Installation développeur
 
@@ -66,7 +74,10 @@ de les réintroduire :
 - `background.js` — service worker (menu contextuel, récupération de l'image cliquée)
 - `popup.html` / `popup.js` / `popup.css` — interface de conversion
 - `convert.js` / `data.js` — conversion image/données (identique à l'app web)
-- `compress.js` — compression d'images/vidéos, même format en sortie (identique à l'app web)
+- `compress.js` — compression d'images/audio/vidéos, même format en sortie (identique à
+  l'app web)
+- `subtitles.js` — conversion de sous-titres SRT/VTT/ASS (texte pur)
+- `history.js` — historique local des 5 derniers fichiers (IndexedDB)
 - `ffmpeg-engine.js` / `audio.js` / `video.js` — conversion audio/vidéo
 - `vendor/` — librairies vendorisées
 
