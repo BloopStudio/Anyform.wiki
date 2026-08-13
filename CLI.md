@@ -30,6 +30,8 @@ anyform clip.mov -t mp4
 anyform photo.jpg -c -l strong
 anyform clip.mp4 --compress --level light -o ./out
 anyform sous-titres.srt -t vtt
+anyform info photo.jpg
+anyform diff avant.png apres.png
 ```
 
 Sans `npm link`, remplacer `anyform` par `node bin/anyform.js`.
@@ -72,6 +74,26 @@ Pas d'historique local ni de notifications côté CLI (contrairement au web/à l
 bureau/à l'extension) : un outil en ligne de commande n'a pas d'état persistant entre deux
 invocations, et n'a pas de fenêtre à mettre en arrière-plan.
 
+## Inspecteur et Comparateur
+
+Deux sous-commandes séparées (pas des options de la commande principale — `info` n'a pas de
+format de sortie, `diff` a besoin d'exactement deux fichiers) :
+
+- **`anyform info <file> [--json]`** — affiche les propriétés d'un fichier sans le
+  modifier : dimensions/ratio (images), durée/résolution/débit estimé (audio/vidéo, via
+  `ffmpeg -i` et parsing de sa sortie standard — pas de binaire `ffprobe` séparé), lignes/
+  colonnes/en-têtes (données), nombre de sous-titres et plage couverte (sous-titres).
+  `--json` pour une sortie machine-readable plutôt que du texte aligné.
+- **`anyform diff <fileA> <fileB> [--out <path>]`** — compare deux fichiers du même type.
+  Images : diff pixel par pixel via `sharp` (raw pixels), écrite en PNG (`<fileA>-diff.png`
+  par défaut). Données/sous-titres : diff ligne à ligne (LCS), affichée sur stdout ou
+  écrite dans `--out`, repli sur empreinte SHA-256 au-delà de 3000 lignes. Reste (audio/
+  vidéo/xlsx) : empreinte SHA-256 (module `crypto` de Node) uniquement.
+  ⚠️ Pas de forme courte `-o` pour `--out` : Commander résout les options courtes au
+  niveau du programme entier plutôt que par sous-commande, et `-o` est déjà pris par
+  `--out-dir` sur la commande racine — un `-o` sur `diff` serait silencieusement absorbé
+  par la mauvaise option.
+
 ## Formats supportés
 
 - **Images** — entrée : SVG, PNG, JPG, WebP, GIF, BMP, TIFF, AVIF, ICO, **HEIC/HEIF**.
@@ -89,11 +111,14 @@ compilation native à l'installation.
 
 ## Structure du code
 
-- `bin/anyform.js` — interface en ligne de commande (détection de type, routage)
+- `bin/anyform.js` — interface en ligne de commande (détection de type, routage,
+  sous-commandes `info`/`diff`)
 - `lib/convert.js` — conversion et compression d'images (sharp + potrace + heic-convert)
 - `lib/data.js` — conversion de données (SheetJS)
 - `lib/media.js` — conversion et compression audio/vidéo (ffmpeg-static)
 - `lib/subtitles.js` — conversion de sous-titres SRT/VTT/ASS (texte pur)
+- `lib/inspect.js` — lecture des propriétés d'un fichier, sans le modifier
+- `lib/compare.js` — diff entre deux fichiers (image, texte ligne à ligne, ou empreinte)
 
 ## Versioning
 
