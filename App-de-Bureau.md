@@ -3,10 +3,11 @@
 Branche : [`desktop-app`](https://github.com/TheDEMON78/Anyform/tree/desktop-app)
 
 Wrapper Electron autour de l'app web : même interface, même code de conversion
-(`public/`), sans rien changer — juste une fenêtre native au lieu du navigateur. Deux
-modes (Convertisseur / Compresseur, y compris la catégorie Sous-titres et la compression
-audio), thème clair/sombre automatique, historique local et notifications natives inclus,
-voir [[App Web]] pour le détail — le code est partagé, donc identique dans les deux apps.
+(`public/`), sans rien changer — juste une fenêtre native au lieu du navigateur. Quatre
+modes (Convertisseur / Compresseur / Inspecteur / Comparateur, y compris la catégorie
+Sous-titres et la compression audio), thème clair/sombre automatique, historique local et
+notifications natives inclus, voir [[App Web]] pour le détail — le code est partagé, donc
+identique dans les deux apps.
 
 ## Installation / build local
 
@@ -93,5 +94,5 @@ n'était jamais le goulot d'étranglement, et le coût de restauration/sauvegard
 - `build/icon.png` — icône de l'application
 - `build/license.txt`, `build/installer-*.bmp`, `build/dmg-background.png` — ressources
   d'installateur (voir plus haut)
-- `public/` — même code que l'app web, y compris `compress.js`, `subtitles.js` et
-  `history.js` (voir [[App Web]])
+- `public/` — même code que l'app web, y compris `compress.js`, `subtitles.js`,
+  `history.js`, `inspect.js` et `compare.js` (voir [[App Web]])
