@@ -14,12 +14,16 @@ préférences de l'appareil (`prefers-color-scheme`, pas de bouton manuel).
 
 ### Interface
 
-1. Choisir le mode en haut : **Convertisseur** ou **Compresseur** (voir [[#compresseur]])
-2. Choisir le type de fichier via les onglets (Image / Données / Audio / Vidéo /
-   Sous-titres — seuls Image, Audio et Vidéo restent visibles en mode Compresseur)
+1. Choisir le mode en haut : **Convertisseur**, **Compresseur** (voir [[#compresseur]]),
+   **Inspecteur** (voir [[#inspecteur]]) ou **Comparateur** (voir [[#comparateur]])
+2. Convertisseur/Compresseur : choisir le type de fichier via les onglets (Image / Données
+   / Audio / Vidéo / Sous-titres — seuls Image, Audio et Vidéo restent visibles en mode
+   Compresseur). Inspecteur/Comparateur n'ont pas cet onglet : la catégorie est déduite du
+   fichier déposé.
 3. En mode Convertisseur, choisir le format d'entrée et de sortie
-4. Déposer un fichier (glisser-déposer ou clic)
-5. Cliquer sur "Convertir" (ou "Compresser")
+4. Déposer un fichier (glisser-déposer ou clic) — deux dropzones côte à côte en mode
+   Comparateur (fichier A / fichier B)
+5. Cliquer sur le bouton d'action ("Convertir", "Compresser", "Inspecter" ou "Comparer")
 
 Pendant le traitement : le bouton affiche un spinner, une barre de progression suit
 l'avancement réel pour l'audio/vidéo (événement `progress` de ffmpeg.wasm). Le résultat
@@ -74,6 +78,43 @@ sous-titres (fichiers texte). Trois niveaux : Léger, Moyen, Fort.
 
 Code : `public/compress.js`.
 
+## Inspecteur
+
+Mode séparé : lit les propriétés d'un fichier sans le modifier ni produire de fichier de
+sortie. Pas d'onglet Type de fichier — la catégorie est déduite de l'extension du fichier
+déposé (`categoryOfExt`). Volontairement léger : la durée/résolution audio/vidéo vient des
+métadonnées natives du navigateur (éléments `<audio>`/`<video>`, événement
+`loadedmetadata`), pas d'un décodage complet via ffmpeg.wasm — pas de moteur à charger,
+résultat quasi instantané.
+
+- **Images** : dimensions, ratio. Pour un SVG, les attributs `width`/`height`/`viewBox`
+  déclarés dans le fichier plutôt qu'un rendu (pas de rasterisation juste pour inspecter).
+- **Audio/Vidéo** : durée, résolution (vidéo), débit moyen estimé (taille du fichier / durée).
+- **Données** : nombre de feuilles, lignes et colonnes de la première feuille, en-têtes.
+- **Sous-titres** : nombre de sous-titres, premier/dernier timecode, plage couverte.
+
+Code : `public/inspect.js`.
+
+## Comparateur
+
+Seul mode à **deux entrées** (fichier A / fichier B) au lieu d'une seule — deux dropzones
+côte à côte remplacent la dropzone unique. Les deux fichiers doivent être de la même
+catégorie (déduite de leur extension), sinon une erreur explicite s'affiche.
+
+- **Images** : diff pixel par pixel sur la zone commune (les deux images redimensionnées
+  aux plus petites dimensions communes si elles diffèrent). Pixels identiques affichés en
+  gris atténué, pixels qui changent (écart R+G+B > 30, pour ignorer le bruit de compression
+  JPEG) en rouge. Résultat : pourcentage de pixels identiques + image de diff
+  téléchargeable.
+- **Données/Sous-titres** : diff ligne à ligne par plus longue sous-séquence commune (LCS),
+  la méthode standard derrière `git diff` — coût O(n×m) en temps et en mémoire, donc repli
+  automatique sur une comparaison d'empreinte SHA-256 au-delà de 3000 lignes plutôt que de
+  figer l'onglet.
+- **Reste** (audio, vidéo, XLSX...) : comparaison par empreinte SHA-256 uniquement via
+  `crypto.subtle` — identique ou différent, sans détail sur ce qui change.
+
+Code : `public/compare.js`.
+
 ## Historique local
 
 Les 5 derniers fichiers convertis/compressés (nom, taille, bouton "Télécharger") restent
@@ -122,6 +163,8 @@ npx serve public
 - `public/data.js` — conversion de données (CSV/JSON/XLSX)
 - `public/subtitles.js` — conversion de sous-titres SRT/VTT/ASS (texte pur)
 - `public/history.js` — historique local des 5 derniers fichiers (IndexedDB)
+- `public/inspect.js` — lecture des propriétés d'un fichier, sans le modifier
+- `public/compare.js` — diff entre deux fichiers (image, texte ligne à ligne, ou empreinte)
 - `public/ffmpeg-engine.js` — chargement partagé du moteur ffmpeg.wasm
 - `public/audio.js` / `public/video.js` — conversion audio/vidéo
 - `public/privacy.html` — politique de confidentialité
@@ -138,3 +181,8 @@ npx serve public
 - **`canvas.toBlob()` fallback silencieux** : pour un format non supporté par le
   navigateur (ex. AVIF), certains navigateurs renvoient un PNG avec le mime-type demandé
   au lieu d'échouer. Détecté en comparant `blob.type` au mime attendu.
+- **Encore `[hidden]` vs `display: grid`** : même piège que `.preview-row`, cette fois sur
+  `#categoryTabs` (`.tabs { display: grid }` neutralisait son attribut `hidden` en mode
+  Inspecteur/Comparateur). Fix : masquer le `<div class="field">` englobant
+  (`#categoryField`, qui a déjà la règle `.field[hidden] { display: none }`) plutôt que
+  `#categoryTabs` lui-même.
