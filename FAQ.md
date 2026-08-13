@@ -23,6 +23,20 @@ Pas encore. En attendant, installation en mode développeur — voir
 [Page des releases](https://github.com/TheDEMON78/Anyform/releases) — les 10 versions les
 plus récentes sont conservées, taguées `vX.Y.Z`.
 
+### L'app de bureau se met-elle à jour toute seule ?
+
+Pas encore — il faut retélécharger et réinstaller manuellement la [dernière
+release](https://github.com/TheDEMON78/Anyform/releases/latest). Une mise à jour
+automatique (via `electron-updater`) est envisagée mais pas encore implémentée.
+
+### Pourquoi le Compresseur ne propose pas GIF/BMP en image (alors que le Convertisseur oui) ?
+
+Le Compresseur réencode via l'API Canvas du navigateur (`canvas.toBlob()`), qui ne sait
+pas encoder ces deux formats dans Chromium — il retombe silencieusement sur du PNG. Ils
+restent donc convertibles (en entrée, mode Convertisseur) mais pas compressibles. Sur le
+CLI (qui utilise `sharp`, pas Canvas), le GIF est compressible mais pas le BMP — `sharp`
+ne sait pas non plus l'encoder.
+
 ### Pourquoi une conversion HEIC échoue-t-elle sur le CLI mais pas sur le web ?
 
 Ça ne devrait plus arriver — le support HEIC/HEIF a été ajouté au CLI (`heic-convert`,
