@@ -1,43 +1,93 @@
-# FAQ
+# App de Bureau
 
-### Windows/macOS affichent un avertissement "application dangereuse/non identifiée", c'est normal ?
+Branche : [`desktop-app`](https://github.com/TheDEMON78/Anyform/tree/desktop-app)
 
-Oui, pour l'instant. Les installateurs de l'app de bureau ne sont pas signés — signer
-nécessite un certificat payant (Windows : ~100-400$/an ; macOS : compte Apple Developer
-99$/an + notarisation), avec vérification d'identité. Windows SmartScreen et macOS
-Gatekeeper affichent donc un avertissement au premier lancement, contournable (Windows :
-"Informations complémentaires → Exécuter quand même" ; macOS : clic droit → Ouvrir).
+Wrapper Electron autour de l'app web : même interface, même code de conversion
+(`public/`), sans rien changer — juste une fenêtre native au lieu du navigateur.
 
-### Le CLI est-il disponible via `npm install -g anyform-cli` ou `npx` ?
+## Installation / build local
 
-Non, il n'est pas publié sur le registre npm. Installation depuis le dépôt uniquement —
-voir [[CLI#installation]].
+```bash
+npm install
+npm start          # lancer l'app
+npm run dist        # construire un installateur pour l'OS courant
+```
 
-### L'extension est-elle sur le Chrome Web Store ?
+Génère un `.dmg` sur macOS, un `.exe` (NSIS) sur Windows, un `.AppImage` sur Linux.
 
-Pas encore. En attendant, installation en mode développeur — voir
-[[Extension Navigateur#installation-développeur]].
+## Téléchargements
 
-### Où trouver les anciennes versions de l'app de bureau ?
+[Dernière release](https://github.com/TheDEMON78/Anyform/releases/latest) — voir
+[[#releases-et-versioning]] ci-dessous pour le détail du schéma de publication.
 
-[Page des releases](https://github.com/TheDEMON78/Anyform/releases) — les 10 versions les
-plus récentes sont conservées, taguées `vX.Y.Z`.
+⚠️ **Les builds ne sont pas signés** (pas de certificat) : Windows SmartScreen et macOS
+Gatekeeper afficheront un avertissement au premier lancement. Voir [[FAQ]].
 
-### Pourquoi une conversion HEIC échoue-t-elle sur le CLI mais pas sur le web ?
+## Installateurs personnalisés
 
-Ça ne devrait plus arriver — le support HEIC/HEIF a été ajouté au CLI (`heic-convert`,
-même moteur que le web). Si le problème persiste, vérifier que le fichier a bien
-l'extension `.heic`/`.heif` et un en-tête ISO-BMFF valide (brand `heic`, `heix`, `mif1`,
-etc.).
+- **Windows (NSIS)** — assistant classique (`oneClick: false`) avec choix du dossier
+  d'installation, licence MIT à accepter, bannière (150×57) et barre latérale (164×314)
+  aux couleurs d'Anyform.
+  - `build/license.txt` — texte de licence
+  - `build/installer-header.bmp` / `build/installer-sidebar.bmp` — visuels (BMP 24-bit,
+    générés par rendu HTML→PNG via Chromium headless puis encodage BMP)
+- **macOS (DMG)** — fenêtre d'installation avec fond personnalisé
+  (`build/dmg-background.png`, 540×380) illustrant le glisser-déposer vers
+  `/Applications`.
+- **Linux (AppImage)** — pas d'assistant graphique ; personnalisation limitée à l'icône
+  et aux métadonnées (`build.linux` dans `package.json`).
 
-### Les fichiers convertis sont-ils envoyés quelque part ?
+## Builds automatiques (GitHub Actions)
 
-Non, jamais, sur aucune des 4 formes d'Anyform. Tout se passe en local (navigateur,
-process Node, ou app Electron). Voir la
-[politique de confidentialité](https://thedemon78.github.io/Anyform/privacy.html).
+Le workflow `.github/workflows/build-desktop.yml` a trois jobs **séquentiels** :
 
-### Comment contribuer / signaler un bug ?
+```
+bump  →  build (matrice Windows/macOS/Linux)  →  release
+```
 
-Ouvrir une issue sur le [dépôt GitHub](https://github.com/TheDEMON78/Anyform/issues). Le
-code de chaque forme d'Anyform vit sur sa propre branche — voir [[Architecture et CI-CD]]
-pour le modèle de branches avant de proposer une PR.
+- **`bump`** incrémente le patch de `package.json` et pousse ce commit *avant* que
+  `build` ne démarre — les jobs `build` repartent explicitement de la HEAD de la branche
+  (`ref: desktop-app`, pas du commit qui a déclenché le run) pour embarquer ce nouveau
+  numéro de version dans les installateurs générés.
+- **`release`** lit la version (même principe : `ref: desktop-app`) et publie une
+  [release GitHub](https://github.com/TheDEMON78/Anyform/releases) taguée `vX.Y.Z`.
+
+Ce design en jobs dépendants évite une race condition : sans lui, le job `build` pourrait
+démarrer avant que le numéro de version soit incrémenté, et produire des installateurs
+avec l'ancien numéro.
+
+### Releases et versioning
+
+Chaque build publie sa **propre release**, taguée avec le numéro de version
+(`v1.0.7`, `v1.0.8`...) — les fichiers portent eux aussi la version dans leur nom
+(`Anyform-1.0.7-win-x64.exe`, etc.), la plus récente étant marquée **Latest**.
+
+Seules les **10 releases les plus récentes** sont conservées : le workflow supprime
+automatiquement les plus anciennes à la fin de chaque publication (`gh release list` /
+`gh release delete`).
+
+> **Historique** : la première version de ce pipeline publiait vers une release unique
+> `desktop-latest`, mise à jour à chaque build. Problème : les noms de fichiers
+> versionnés (générés par electron-builder) ne correspondaient jamais entre deux builds,
+> donc les anciens fichiers s'accumulaient au lieu d'être remplacés. Remplacé par le
+> schéma actuel (une release par version).
+
+Les fichiers sont aussi disponibles 30 jours dans les **Artifacts** du run pour du
+débogage rapide.
+
+## Cache CI : testé, pas gardé
+
+Un cache npm + Electron/electron-builder a été ajouté puis retiré après mesure : sur 3
+runs (référence, cache-miss, cache-hit), le cache-hit était **plus lent** que la
+référence sur Windows (98s vs 71s pour le job complet), et neutre sur macOS/Linux. Les
+runners GitHub ont déjà un réseau rapide vers npm/le CDN Electron — le téléchargement
+n'était jamais le goulot d'étranglement, et le coût de restauration/sauvegarde du cache
+(~120 Mo par OS) dépasse le gain potentiel. Conclusion : pas de cache sur ce workflow.
+
+## Structure du code
+
+- `main.js` / `preload.js` — process principal Electron
+- `build/icon.png` — icône de l'application
+- `build/license.txt`, `build/installer-*.bmp`, `build/dmg-background.png` — ressources
+  d'installateur (voir plus haut)
+- `public/` — même code que l'app web (voir [[App Web]])
