@@ -79,6 +79,23 @@ automatiquement les plus anciennes à la fin de chaque publication (`gh release 
 Les fichiers sont aussi disponibles 30 jours dans les **Artifacts** du run pour du
 débogage rapide.
 
+## Mise à jour automatique
+
+L'app vérifie au démarrage (uniquement sur un build packagé, jamais via `npm start` — pas
+d'`app-update.yml` ni de release à comparer en dev) si une nouvelle release GitHub est
+disponible, via `electron-updater` (`main.js`). Si oui, elle la télécharge en arrière-plan
+puis propose de redémarrer pour l'installer — rien d'automatique sans confirmation de
+l'utilisateur.
+
+Ça s'appuie sur les fichiers `latest.yml` / `latest-mac.yml` / `latest-linux.yml`, générés
+par electron-builder à chaque build grâce à la config `build.publish` dans `package.json`
+(provider GitHub) — même avec `--publish never` dans le script `dist`, ces fichiers de
+métadonnées sont écrits localement dès qu'une config `publish` existe. Ils sont uploadés en
+CI aux côtés des installateurs (`dist/latest*.yml` ajouté aux artefacts et à la release).
+
+Testé en conditions réelles : une version installée détecte, télécharge et propose
+d'installer une version plus récente publiée ensuite.
+
 ## Cache CI : testé, pas gardé
 
 Un cache npm + Electron/electron-builder a été ajouté puis retiré après mesure : sur 3
