@@ -22,7 +22,7 @@ Génère un `.dmg` sur macOS, un `.exe` (NSIS) sur Windows, un `.AppImage` sur L
 ## Téléchargements
 
 [Dernière release](https://github.com/TheDEMON78/Anyform/releases/latest) — voir
-[[#releases-et-versioning]] ci-dessous pour le détail du schéma de publication.
+[Releases et versioning](#releases-et-versioning) ci-dessous pour le détail du schéma de publication.
 
 ⚠️ **Les builds ne sont pas signés** (pas de certificat) : Windows SmartScreen et macOS
 Gatekeeper afficheront un avertissement au premier lancement. Voir [[FAQ]].
