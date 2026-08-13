@@ -18,9 +18,9 @@ La branche `main` ne contient pas de code : elle sert uniquement de page d'accue
 dépôt. Chaque branche ci-dessus est indépendante et se déploie/publie automatiquement à
 chaque push (voir [[Architecture et CI-CD]]).
 
-## Deux modes : Convertisseur et Compresseur
+## Quatre modes : Convertisseur, Compresseur, Inspecteur, Comparateur
 
-L'app web (et l'app de bureau, qui partage le même code) proposent deux modes,
+L'app web (et l'app de bureau, qui partage le même code) proposent quatre modes,
 sélectionnables via un onglet en haut de l'interface :
 
 - **Convertisseur** — change le format d'un fichier (voir le tableau ci-dessous).
@@ -29,6 +29,14 @@ sélectionnables via un onglet en haut de l'interface :
   format" a du sens), avec un niveau Léger / Moyen / Fort. Détails techniques :
   [[App Web#compresseur]]. Disponible aussi en CLI (`-c/--compress -l/--level`, voir
   [[CLI]]).
+- **Inspecteur** — lit les propriétés d'un fichier (dimensions, durée, nombre de
+  lignes/colonnes, nombre de sous-titres...) sans le modifier ni produire de fichier de
+  sortie. Pas besoin de pré-choisir un type de fichier : la catégorie est déduite du
+  fichier déposé. Disponible aussi en CLI (`anyform info <file>`).
+- **Comparateur** — seul mode à deux entrées (fichier A / fichier B). Images → diff pixel
+  par pixel téléchargeable. Données/sous-titres → diff ligne à ligne façon `git diff`.
+  Reste (audio/vidéo/xlsx) → comparaison par empreinte SHA-256 uniquement. Disponible
+  aussi en CLI (`anyform diff <fileA> <fileB>`).
 
 ## Formats supportés (Convertisseur)
 
