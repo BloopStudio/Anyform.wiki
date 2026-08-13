@@ -11,12 +11,12 @@ Gatekeeper affichent donc un avertissement au premier lancement, contournable (W
 ### Le CLI est-il disponible via `npm install -g anyform-cli` ou `npx` ?
 
 Non, il n'est pas publié sur le registre npm. Installation depuis le dépôt uniquement —
-voir [[CLI#installation]].
+voir [CLI](CLI#installation).
 
 ### L'extension est-elle sur le Chrome Web Store ?
 
 Pas encore. En attendant, installation en mode développeur — voir
-[[Extension Navigateur#installation-développeur]].
+[Extension Navigateur](Extension-Navigateur#installation-développeur).
 
 ### Où trouver les anciennes versions de l'app de bureau ?
 
