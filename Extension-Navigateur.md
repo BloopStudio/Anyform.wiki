@@ -26,12 +26,12 @@ Le mode Compresseur suit les mêmes limites que sur le web : images PNG/JPG/WebP
 (GIF/BMP exclus, Canvas ne sait pas les ré-encoder dans le navigateur), audio (bitrate
 réduit, sauf FLAC via `-compression_level` et WAV via la fréquence d'échantillonnage) et
 vidéos MP4/WebM/MOV/MKV/AVI/FLV/OGV, trois niveaux Léger/Moyen/Fort — voir
-[[App Web#compresseur]] pour le détail technique (identique, juste porté dans
+[App Web](App-Web#compresseur) pour le détail technique (identique, juste porté dans
 `extension/compress.js`).
 
 L'Inspecteur et le Comparateur suivent exactement la même logique que sur le web — voir
-[[App Web#inspecteur]] et [[App Web#comparateur]] — portés dans `extension/inspect.js` et
-`extension/compare.js`.
+[App Web (Inspecteur)](App-Web#inspecteur) et [App Web (Comparateur)](App-Web#comparateur)
+— portés dans `extension/inspect.js` et `extension/compare.js`.
 
 **Pas de notification native** (contrairement au web/à l'app de bureau) : le popup se
 ferme dès qu'on clique ailleurs, donc `document.hidden` ne devient jamais vrai pendant
