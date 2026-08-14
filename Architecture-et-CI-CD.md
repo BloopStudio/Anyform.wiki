@@ -12,13 +12,18 @@ vit sur sa propre branche, indépendante des autres :
 | `cli-converter` | CLI Node.js | Non |
 | `browser-extension` | Extension Chrome/Edge | Non |
 | `desktop-app` | App de bureau Electron | Non |
+| `node-library` | Bibliothèque Node.js (package npm `anyform`) | Non |
 
 `main` a historiquement servi de point de fusion pour `web-converter` (pour que le
 déploiement GitHub Pages, initialement branché sur `push: main`, se déclenche). Ce
 n'est plus nécessaire : `deploy-pages.yml` se déclenche directement sur
 `push: web-converter`, donc `main` a été vidé de tout code applicatif et ne sert plus que
-de page d'accueil (README avec liens vers les 4 branches, le site déployé et les
+de page d'accueil (README avec liens vers les 5 branches, le site déployé et les
 releases).
+
+`node-library` est partie de `cli-converter` (même code `lib/`), sans Commander ni
+`bin/anyform.js` — un package npm installable plutôt qu'un outil en ligne de commande. Voir
+[[Bibliotheque Node]].
 
 ## Versioning automatique
 
@@ -31,6 +36,7 @@ automatiquement un numéro de version à chaque push :
 | `cli-converter` | `package.json` | tout push |
 | `browser-extension` | `manifest.json` | tout push |
 | `desktop-app` | `package.json`, intégré au workflow de build (voir [[App de Bureau]]) | tout push |
+| `node-library` | `package.json`, intégré au workflow de publication (voir [[Bibliotheque Node]]) | push touchant `index.js`/`lib/`/`package.json` |
 
 Chaque workflow a un garde-fou `if: github.actor != 'github-actions[bot]'` pour éviter
 une boucle infinie (le commit de bump ne redéclenche pas un nouveau bump).
@@ -44,6 +50,7 @@ une boucle infinie (le commit de bump ne redéclenche pas un nouveau bump).
 | `cli-converter` | `bump-version.yml` | versioning uniquement (pas de publication npm) |
 | `browser-extension` | `bump-version.yml` | versioning uniquement (pas de publication Web Store) |
 | `desktop-app` | `build-desktop.yml` | bump → build (3 OS) → release GitHub (voir [[App de Bureau]]) |
+| `node-library` | `publish-npm.yml` | bump → `npm publish` (voir [[Bibliotheque Node]]) |
 
 ## Pourquoi le déploiement GitHub Pages doit être autorisé explicitement par branche
 
