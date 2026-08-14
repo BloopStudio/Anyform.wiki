@@ -5,7 +5,7 @@ client** — aucun fichier n'est jamais envoyé à un serveur. Développé par *
 
 **[Essayer en ligne →](https://thedemon78.github.io/Anyform/)** — aucune installation.
 
-## Quatre façons d'utiliser Anyform
+## Cinq façons d'utiliser Anyform
 
 | | Branche | Documentation |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ client** — aucun fichier n'est jamais envoyé à un serveur. Développé par *
 | ⌨️ Ligne de commande | [`cli-converter`](https://github.com/TheDEMON78/Anyform/tree/cli-converter) | [[CLI]] |
 | 🧩 Extension navigateur | [`browser-extension`](https://github.com/TheDEMON78/Anyform/tree/browser-extension) | [[Extension Navigateur]] |
 | 🖥️ App de bureau | [`desktop-app`](https://github.com/TheDEMON78/Anyform/tree/desktop-app) | [[App de Bureau]] |
+| 📦 Bibliothèque Node.js | [`node-library`](https://github.com/TheDEMON78/Anyform/tree/node-library) | [[Bibliotheque Node]] |
 
 La branche `main` ne contient pas de code : elle sert uniquement de page d'accueil au
 dépôt. Chaque branche ci-dessus est indépendante et se déploie/publie automatiquement à
@@ -65,6 +66,7 @@ absente de l'extension, dont le popup se ferme avant que la condition puisse se 
 - App de bureau (.exe / .dmg / .AppImage) : [dernière release](https://github.com/TheDEMON78/Anyform/releases/latest)
 - Extension navigateur : bientôt sur le Chrome Web Store — en attendant, [installation en mode développeur](Extension-Navigateur#installation-développeur)
 - CLI : pas publiée sur npm, voir [CLI](CLI#installation)
+- Bibliothèque Node.js : `npm install anyform`, voir [[Bibliotheque Node]]
 
 ## Confidentialité
 
@@ -77,5 +79,6 @@ utilisez Anyform. Détails : [politique de confidentialité](https://thedemon78.
 - [[CLI]] — installation, commandes, options
 - [[Extension Navigateur]] — fonctionnalités, permissions, installation
 - [[App de Bureau]] — build, installateurs personnalisés, releases
+- [[Bibliotheque Node]] — installation npm, usage, fonctions exportées
 - [[Architecture et CI-CD]] — modèle de branches, versioning automatique, pipelines CI
 - [[FAQ]] — questions fréquentes
