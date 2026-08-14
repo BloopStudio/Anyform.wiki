@@ -5,6 +5,7 @@
 - [[CLI]]
 - [[Extension Navigateur]]
 - [[App de Bureau]]
+- [[Bibliotheque Node]]
 - [[Architecture et CI-CD]]
 - [[FAQ]]
 
