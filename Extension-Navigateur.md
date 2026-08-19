@@ -1,6 +1,6 @@
 # Extension Navigateur
 
-Branche : [`browser-extension`](https://github.com/TheDEMON78/Anyform/tree/browser-extension)
+Branche : [`browser-extension`](https://github.com/BloopStudio/Anyform/tree/browser-extension)
 Code : dossier `extension/`
 
 Extension Chrome/Edge (Manifest V3) qui reprend la logique de l'app web : conversion
