@@ -20,7 +20,7 @@ Pas encore. En attendant, installation en mode développeur — voir
 
 ### Où trouver les anciennes versions de l'app de bureau ?
 
-[Page des releases](https://github.com/TheDEMON78/Anyform/releases) — les 10 versions les
+[Page des releases](https://github.com/BloopStudio/Anyform/releases) — les 10 versions les
 plus récentes sont conservées, taguées `vX.Y.Z`.
 
 ### L'app de bureau se met-elle à jour toute seule ?
@@ -49,10 +49,10 @@ etc.).
 
 Non, jamais, sur aucune des 4 formes d'Anyform. Tout se passe en local (navigateur,
 process Node, ou app Electron). Voir la
-[politique de confidentialité](https://thedemon78.github.io/Anyform/privacy.html).
+[politique de confidentialité](https://bloopstudio.github.io/Anyform/privacy.html).
 
 ### Comment contribuer / signaler un bug ?
 
-Ouvrir une issue sur le [dépôt GitHub](https://github.com/TheDEMON78/Anyform/issues). Le
+Ouvrir une issue sur le [dépôt GitHub](https://github.com/BloopStudio/Anyform/issues). Le
 code de chaque forme d'Anyform vit sur sa propre branche — voir [[Architecture et CI-CD]]
 pour le modèle de branches avant de proposer une PR.
