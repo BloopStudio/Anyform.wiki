@@ -1,6 +1,6 @@
 # App de Bureau
 
-Branche : [`desktop-app`](https://github.com/TheDEMON78/Anyform/tree/desktop-app)
+Branche : [`desktop-app`](https://github.com/BloopStudio/Anyform/tree/desktop-app)
 
 Wrapper Electron autour de l'app web : même interface, même code de conversion
 (`public/`), sans rien changer — juste une fenêtre native au lieu du navigateur. Quatre
@@ -21,7 +21,7 @@ Génère un `.dmg` sur macOS, un `.exe` (NSIS) sur Windows, un `.AppImage` sur L
 
 ## Téléchargements
 
-[Dernière release](https://github.com/TheDEMON78/Anyform/releases/latest) — voir
+[Dernière release](https://github.com/BloopStudio/Anyform/releases/latest) — voir
 [Releases et versioning](#releases-et-versioning) ci-dessous pour le détail du schéma de publication.
 
 ⚠️ **Les builds ne sont pas signés** (pas de certificat) : Windows SmartScreen et macOS
@@ -54,7 +54,7 @@ bump  →  build (matrice Windows/macOS/Linux)  →  release
   (`ref: desktop-app`, pas du commit qui a déclenché le run) pour embarquer ce nouveau
   numéro de version dans les installateurs générés.
 - **`release`** lit la version (même principe : `ref: desktop-app`) et publie une
-  [release GitHub](https://github.com/TheDEMON78/Anyform/releases) taguée `vX.Y.Z`.
+  [release GitHub](https://github.com/BloopStudio/Anyform/releases) taguée `vX.Y.Z`.
 
 Ce design en jobs dépendants évite une race condition : sans lui, le job `build` pourrait
 démarrer avant que le numéro de version soit incrémenté, et produire des installateurs
