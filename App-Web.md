@@ -1,8 +1,8 @@
 # App Web
 
-Branche : [`web-converter`](https://github.com/TheDEMON78/Anyform/tree/web-converter)
+Branche : [`web-converter`](https://github.com/BloopStudio/Anyform/tree/web-converter)
 Code : dossier `public/`
-En ligne : **[thedemon78.github.io/Anyform](https://thedemon78.github.io/Anyform/)**
+En ligne : **[bloopstudio.github.io/Anyform](https://bloopstudio.github.io/Anyform/)**
 
 ## Fonctionnement
 
