@@ -10,5 +10,5 @@
 - [[FAQ]]
 
 ---
-[Site en ligne](https://thedemon78.github.io/Anyform/)
-[Releases](https://github.com/TheDEMON78/Anyform/releases)
+[Site en ligne](https://bloopstudio.github.io/Anyform/)
+[Releases](https://github.com/BloopStudio/Anyform/releases)
