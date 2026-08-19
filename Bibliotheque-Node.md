@@ -9,8 +9,7 @@ sans passer par un sous-processus (`spawn`/`exec`).
 ## Installation
 
 ```bash
-npm install anyform
-```
+npm install @bloopstudio/anyform```
 
 ## Utilisation
 
