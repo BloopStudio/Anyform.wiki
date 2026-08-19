@@ -3,17 +3,17 @@
 Convertisseur de formats de fichiers (images, données, audio, vidéo), **100% côté
 client** — aucun fichier n'est jamais envoyé à un serveur. Développé par **BloopStudio**.
 
-**[Essayer en ligne →](https://thedemon78.github.io/Anyform/)** — aucune installation.
+**[Essayer en ligne →](https://bloopstudio.github.io/Anyform/)** — aucune installation.
 
 ## Cinq façons d'utiliser Anyform
 
 | | Branche | Documentation |
 | --- | --- | --- |
-| 🌐 App web | [`web-converter`](https://github.com/TheDEMON78/Anyform/tree/web-converter) | [[App Web]] |
-| ⌨️ Ligne de commande | [`cli-converter`](https://github.com/TheDEMON78/Anyform/tree/cli-converter) | [[CLI]] |
-| 🧩 Extension navigateur | [`browser-extension`](https://github.com/TheDEMON78/Anyform/tree/browser-extension) | [[Extension Navigateur]] |
-| 🖥️ App de bureau | [`desktop-app`](https://github.com/TheDEMON78/Anyform/tree/desktop-app) | [[App de Bureau]] |
-| 📦 Bibliothèque Node.js | [`node-library`](https://github.com/TheDEMON78/Anyform/tree/node-library) | [[Bibliotheque Node]] |
+| 🌐 App web | [`web-converter`](https://github.com/BloopStudio/Anyform/tree/web-converter) | [[App Web]] |
+| ⌨️ Ligne de commande | [`cli-converter`](https://github.com/BloopStudio/Anyform/tree/cli-converter) | [[CLI]] |
+| 🧩 Extension navigateur | [`browser-extension`](https://github.com/BloopStudio/Anyform/tree/browser-extension) | [[Extension Navigateur]] |
+| 🖥️ App de bureau | [`desktop-app`](https://github.com/BloopStudio/Anyform/tree/desktop-app) | [[App de Bureau]] |
+| 📦 Bibliothèque Node.js | [`node-library`](https://github.com/BloopStudio/Anyform/tree/node-library) | [[Bibliotheque Node]] |
 
 La branche `main` ne contient pas de code : elle sert uniquement de page d'accueil au
 dépôt. Chaque branche ci-dessus est indépendante et se déploie/publie automatiquement à
@@ -63,7 +63,7 @@ absente de l'extension, dont le popup se ferme avant que la condition puisse se 
 
 ## Téléchargements
 
-- App de bureau (.exe / .dmg / .AppImage) : [dernière release](https://github.com/TheDEMON78/Anyform/releases/latest)
+- App de bureau (.exe / .dmg / .AppImage) : [dernière release](https://github.com/BloopStudio/Anyform/releases/latest)
 - Extension navigateur : bientôt sur le Chrome Web Store — en attendant, [installation en mode développeur](Extension-Navigateur#installation-développeur)
 - CLI : pas publiée sur npm, voir [CLI](CLI#installation)
 - Bibliothèque Node.js : `npm install anyform`, voir [[Bibliotheque Node]]
@@ -71,7 +71,7 @@ absente de l'extension, dont le popup se ferme avant que la condition puisse se 
 ## Confidentialité
 
 Aucune collecte de données, traitement 100% local, quelle que soit la façon dont vous
-utilisez Anyform. Détails : [politique de confidentialité](https://thedemon78.github.io/Anyform/privacy.html).
+utilisez Anyform. Détails : [politique de confidentialité](https://bloopstudio.github.io/Anyform/privacy.html).
 
 ## Autres pages du wiki
 
