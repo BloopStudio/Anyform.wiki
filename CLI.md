@@ -1,6 +1,6 @@
 # CLI
 
-Branche : [`cli-converter`](https://github.com/TheDEMON78/Anyform/tree/cli-converter)
+Branche : [`cli-converter`](https://github.com/BloopStudio/Anyform/tree/cli-converter)
 
 Outil en ligne de commande, basé sur `sharp` (images), `potrace` (vectorisation SVG),
 `heic-convert` (décodage HEIC/HEIF), `SheetJS` (données) et `ffmpeg-static` (audio/vidéo,
@@ -11,7 +11,7 @@ binaire statique installé automatiquement — aucune install système requise).
 **Pas publié sur npm** — installation depuis le dépôt :
 
 ```bash
-git clone --branch cli-converter https://github.com/TheDEMON78/Anyform.git anyform-cli
+git clone --branch cli-converter https://github.com/BloopStudio/Anyform.git anyform-cli
 cd anyform-cli
 npm install
 npm link   # rend la commande `anyform` disponible globalement (optionnel)
