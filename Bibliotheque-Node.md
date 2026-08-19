@@ -1,6 +1,6 @@
 # Bibliothèque Node.js
 
-Branche : [`node-library`](https://github.com/TheDEMON78/Anyform/tree/node-library)
+Branche : [`node-library`](https://github.com/BloopStudio/Anyform/tree/node-library)
 
 Même code que [[CLI]] (`lib/`), sans Commander ni interface en ligne de commande : exposé
 comme package npm installable, pour être appelé directement depuis un autre programme Node
